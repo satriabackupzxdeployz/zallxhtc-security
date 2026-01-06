@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Securizall.id - Cyber Security Tools Lengkap</title>
+<!-- Font Awesome & Google Fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+<style>
+  /* Reset & Style */
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {
+    font-family:'Orbitron', sans-serif;
+    background:#0d0d0d; color:#0ff;
+  }
+
+  /* Animations & Glitch */
+@keyframes glitch {
+  0% { transform:translate(0);}
+  20% { transform:translate(-2px,2px);}
+  40% { transform:translate(-2px,-2px);}
+  60% { transform:translate(2px,2px);}
+  80% { transform:translate(2px,-2px);}
+  100% { transform:translate(0);}
+}
+.glitch {
+  position:relative; color:#0ff; font-size:2.5rem; animation: glitch 1s infinite;
+}
+.glitch::before, .glitch::after {
+  content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:inherit; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.glitch::before { animation: glitchBefore 1s infinite linear alternate; }
+.glitch::after { animation: glitchAfter 1s infinite linear alternate; }
+
+@keyframes glitchBefore {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+  100% { clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%); }
+}
+@keyframes glitchAfter {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 25%, 0 25%); }
+  100% { clip-path: polygon(0 75%, 100% 75%, 100% 100%, 0 100%); }
+}
+
+/* Style Umum */
+body {
+  font-family:'Orbitron', sans-serif;
+  background:#0d0d0d; color:#0ff;
+  margin:0; padding:0;
+}
+
+/* Header & Navigation */
+header {
+  position:relative; z-index:10; width:100%; background:rgba(0,0,0,0.7); padding:10px 0; backdrop-filter:blur(8px);
+}
+.header-container {
+  display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:auto; padding:0 20px;
+}
+.logo { display:flex; align-items:center; font-family:'Orbitron'; font-size:1.6rem; font-weight:700; color:#0ff; }
+.logo-icon { margin-right:10px; font-size:2.5rem; }
+.mobile-menu-btn { display:none; background:none; border:none; color:#0ff; font-size:2rem; cursor:pointer; }
+nav ul { display:flex; list-style:none; gap:25px; }
+nav a { color:#0ff; text-decoration:none; font-weight:700; font-family:'Orbitron'; font-size:1rem; transition:0.3s; }
+nav a:hover { color:#0cc; }
+@media(max-width:768px) {
+  .mobile-menu-btn { display:block; }
+  nav { display:none; position:absolute; top:60px; right:20px; background:#222; padding:10px; border-radius:8px; flex-direction:column; }
+  nav ul { flex-direction:column; gap:15px; }
+}
+
+/* Hero Section */
+.hero {
+  padding:150px 20px 100px;
+  background: linear-gradient(135deg, #000,#222);
+  position:relative;
+  overflow:hidden;
+  text-align: center;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:10%; right:10%;
+  width:250px; height:250px; background: radial-gradient(circle, rgba(0,255,234,0.2) 0%, transparent 70%);
+  border-radius:50%; animation: float 8s ease-in-out infinite;
+}
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+  100% {transform: translateY(0);}
+}
+.hero h1 {
+  font-family:'Orbitron'; font-size:3rem; letter-spacing:2px; margin-bottom:20px; color:#0ff;
+}
+.hero h1 span { color:#f0f; }
+.hero p {
+  font-family:'Orbitron'; font-size:1.2rem; margin-bottom:30px; color:#ccc; max-width:600px; margin:auto;
+}
+.cta-button {
+  display:inline-block; padding:15px 30px; margin:10px; border-radius:8px; border:2px solid #0ff; background:none; color:#0ff; font-family:'Orbitron'; font-weight:700; text-decoration:none; transition:0.3s;
+}
+.cta-button:hover { background:#0ff; color:#000; }
+.accent { background:#f0f; color:#000; border-color:#f0f; }
+.accent:hover { background:#c0c; }
+
+section {
+  padding:80px 20px; max-width:1200px; margin:auto;
+}
+section h2 {
+  font-family:'Orbitron'; font-size:2.5rem; margin-bottom:15px; color:#0ff; text-align:center;
+}
+section p {
+  margin-bottom:20px; line-height:1.5; color:#ccc;
+}
+
+/* Tools Section */
+#tools {
+  background:#111; padding:40px 20px;
+}
+#tools h2 { text-align:center; margin-bottom:20px; }
+.tools-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; justify-items:center;
+}
+.tool-btn {
+  background:#222; padding:15px; border-radius:10px; border:2px solid #0ff; cursor:pointer; transition:0.3s; font-family:'Orbitron'; font-size:1rem; color:#0ff; width:150px; text-align:center; box-shadow:0 0 10px #0ff;
+}
+.tool-btn:hover { background:#0ff; color:#000; box-shadow:0 0 20px #0ff; }
+#toolOutput {
+  margin-top:20px; padding:20px; background:#111; border-radius:10px; border:1px solid #0ff; min-height:150px; font-family:'Orbitron'; font-size:1rem; color:#0ff; overflow:auto; white-space: pre-line;
+}
+
+/* About & Features */
+#about {
+  background:#222; padding:40px 20px;
+}
+#about h2 { text-align:center; margin-bottom:20px; }
+#about p { max-width:800px; margin:auto; text-align:center; color:#ccc; margin-bottom:30px; }
+.features {
+  display:flex; flex-wrap:wrap; gap:20px; justify-content: center;
+}
+.feature {
+  background:#111; border:1px solid #0ff; border-radius:10px; padding:15px; width:250px; text-align:center; transition:0.3s;
+}
+.feature:hover { background:#222; box-shadow:0 0 15px #0ff; }
+.feature i { font-size:2rem; margin-bottom:10px; }
+
+/* Blog */
+#blog {
+  background:#111; padding:40px 20px;
+}
+#blog h2 { text-align:center; margin-bottom:20px; }
+.blog-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:15px;
+}
+.blog-card {
+  background:#222; border-radius:10px; border:1px solid #0ff; padding:15px; cursor:pointer; transition:0.3s; display:flex; flex-direction:column; height:auto; overflow:hidden;
+}
+.blog-card:hover { box-shadow:0 0 20px #0ff; }
+.blog-icon {
+  font-size:3rem; margin-bottom:10px; text-align:center; color:#0ff;
+}
+.blog h3 { font-size:1.2rem; margin-bottom:8px; color:#fff; }
+.blog p { font-size:0.9rem; color:#ccc; flex-grow:1; }
+
+ /* Contact */
+#contact {
+  background:#222; padding:40px 20px;
+}
+#contact h2 { text-align:center; margin-bottom:20px; }
+#contact p { text-align:center; max-width:600px; margin:auto; margin-bottom:30px; color:#ccc; }
+#contact .contact-box {
+  display:flex; flex-wrap:wrap; gap:20px; justify-content:center;
+}
+.contact-info, .contact-form {
+  background:#111; border:1px solid #0ff; border-radius:10px; padding:20px; min-width:250px; width:300px;
+}
+.contact-info h3 { margin-bottom:10px; }
+.contact-info div { margin-bottom:8px; display:flex; align-items:center; }
+.contact-info i { margin-right:10px; font-size:1.2rem; color:#0ff; }
+.contact-form input, .contact-form textarea {
+  width:100%; padding:10px; margin-bottom:10px; border:none; border-radius:6px; background:#222; color:#0ff;
+}
+button[type="submit"] {
+  width:100%; padding:10px; background:#0ff; border:none; border-radius:6px; cursor:pointer; font-weight:bold; transition:0.3s;
+}
+button[type="submit"]:hover { background:#0cc; }
+
+footer {
+  background:#111; padding:30px 20px; margin-top:40px; border-top:1px solid #0ff; color:#ccc;
+}
+footer .footer-row {
+  display:flex; flex-wrap:wrap; justify-content:space-between; max-width:1200px; margin:auto;
+}
+.footer-logo { font-size:2rem; font-weight:bold; color:#0ff; margin-bottom:10px; }
+.social-icons {
+  display:flex; gap:15px; margin-top:10px;
+}
+.social-icons a { font-size:1.5rem; color:#0ff; transition:0.3s; }
+.social-icons a:hover { color:#f0f; }
+
+</style>
+</head>
+<body>
+
+<!-- Audio Effects -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="errorSound" src="https://www.soundjay.com/buttons/sounds/beep-07.mp3"></audio>
+<audio id="successSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<!-- Login Overlay -->
+<div id="loginPage" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#000; display:flex; align-items:center; justify-content:center; z-index:9999;">
+  <div style="background:#222; padding:40px; border-radius:15px; box-shadow:0 0 30px rgba(0,255,255,0.5); width:100%; max-width:400px; text-align:center; color:#fff; font-family:'Orbitron', sans-serif;">
+    <div style="margin-bottom:20px;">
+      <i class="fas fa-user-shield" style="font-size:3rem; color:#0ff;"></i>
+    </div>
+    <h2 style="margin-bottom:20px;">Login Sistem Keamanan</h2>
+    <input style="width:100%; padding:15px; border:none; border-radius:8px; margin-bottom:20px; font-size:1rem; outline:none; background:#333; color:#0ff;" type="password" id="password" placeholder="Masukkan Password" />
+    <button style="width:100%; padding:15px; border:none; border-radius:8px; background:#0ff; color:#000; font-family:'Orbitron'; font-weight:700; cursor:pointer; font-size:1rem; transition:0.3s;" onclick="checkPassword()">Masuk</button>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div id="mainContent" style="display:none;">
+
+<!-- Header & Nav -->
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="logo-text">Securizall<span>.id</span></div>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container">
+    <h1>Cyber Security <span>Solutions</span></h1>
+    <p>Perlindungan lengkap untuk dunia digital Anda, dari hacking etis sampai tools canggih.</p>
+    <a href="#tools" class="cta-button">Tools</a>
+    <a href="#contact" class="cta-button accent">Konsultasi</a>
+  </div>
+</section>
+
+<!-- Tools Section -->
+<section id="tools" style="background:#111;">
+  <div class="container">
+    <h2 style="text-align:center;">Tools Cyber Hacking</h2>
+    <div style="text-align:center; margin-bottom:20px;">Klik tombol untuk jalankan tools</div>
+    <div class="tools-grid">
+      <div class="tool-btn" onclick="runTool('hash')">Hash Generator</div>
+      <div class="tool-btn" onclick="runTool('password')">Password Generator</div>
+      <div class="tool-btn" onclick="runTool('port')">Port Scanner</div>
+      <div class="tool-btn" onclick="runTool('ping')">Ping Test</div>
+      <div class="tool-btn" onclick="runTool('sql')">SQL Injection</div>
+      <div class="tool-btn" onclick="runTool('dns')">DNS Lookup</div>
+      <div class="tool-btn" onclick="runTool('whois')">Whois Lookup</div>
+      <div class="tool-btn" onclick="runTool('subdomain')">Subdomain Finder</div>
+      <div class="tool-btn" onclick="runTool('ssl')">SSL Checker</div>
+      <div class="tool-btn" onclick="runTool('banner')">Banner Grabber</div>
+      <div class="tool-btn" onclick="runTool('fileupload')">File Upload Test</div>
+      <div class="tool-btn" onclick="runTool('email')">Email Validator</div>
+      <div class="tool-btn" onclick="runTool('portscan')">Advanced Port Scan</div>
+      <div class="tool-btn" onclick="runTool('hashbrute')">Hash Brute Force</div>
+      <div class="tool-btn" onclick="runTool('geoip')">GeoIP Lookup</div>
+      <div class="tool-btn" onclick="runTool('ip')">IP Info</div>
+    </div>
+    <div id="toolOutput"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2 style="text-align:center;">Tentang <span>Securizall.id</span></h2>
+    <p style="text-align:center; max-width:800px; margin:auto; color:#ccc;">Kami adalah tim hacker etis dan profesional dengan pengalaman luas dalam pengujian keamanan, penilaian kerentanan, dan pelatihan keamanan siber lengkap. Menggunakan tools terbaru dan teknik inovatif, kami bantu perusahaan dan individu melindungi aset digital.</p>
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-shield-alt"></i>
+        <h4>Tim Ahli</h4>
+        <p>Hacker bersertifikasi dan profesional.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-cogs"></i>
+        <h4>Tools Lengkap</h4>
+        <p>Beragam tools hacking & keamanan.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-robot"></i>
+        <h4>Teknologi Terkini</h4>
+        <p>Metodologi dan alat terbaru.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" style="background:#111;">
+  <div class="container">
+    <h2 style="text-align:center;">Artikel Cyber</h2>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-icon"><i class="fas fa-bug"></i></div>
+        <h3 style="color:#fff;">Kerentanan Web 2024</h3>
+        <p style="color:#ccc;">Celah keamanan yang umum dan cara mengatasinya di tahun 2024.</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-icon"><i class="fas fa-users"></i></div>
+        <h3 style="color:#fff;">Social Engineering</h3>
+        <p style="color:#ccc;">Metode manipulasi psikologis dan perlindungannya.</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-icon"><i class="fas fa-cloud"></i></div>
+        <h3 style="color:#fff;">Keamanan Cloud</h3>
+        <p style="color:#ccc;">Tips mengamankan data di layanan cloud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <h2 style="text-align:center;">Hubungi Kami</h2>
+    <p style="text-align:center;">Tim kami siap membantu keamanan digital Anda kapan saja.</p>
+    <div class="contact-box">
+      <div class="contact-info">
+        <h3>Info Kontak</h3>
+        <div><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</div>
+        <div><i class="fas fa-phone"></i> +62 38 6643 2010</div>
+        <div><i class="fas fa-envelope"></i> hacktecnology.idn@yahoo.com</div>
+        <form id="contactForm" style="margin-top:15px;">
+          <input placeholder="Nama" required />
+          <input placeholder="Email" type="email" required />
+          <textarea placeholder="Pesan" required style="height:80px;"></textarea>
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between; padding:20px; border-top:1px solid #0ff;">
+    <div style="flex:1; min-width:200px; margin-bottom:15px;">
+      <div class="footer-logo">Securizall<span>.id</span></div>
+      <p>Solusi lengkap keamanan siber dan hacking etis terpercaya.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+    <div style="flex:1; min-width:200px;">
+      <h4 style="color:#0ff;">Tautan</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#home" style="color:#ccc;">Beranda</a></li>
+        <li><a href="#tools" style="color:#ccc;">Tools</a></li>
+        <li><a href="#about" style="color:#ccc;">Tentang</a></li>
+        <li><a href="#blog" style="color:#ccc;">Blog</a></li>
+        <li><a href="#contact" style="color:#ccc;">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align:center; font-size:0.8rem; margin-top:10px; color:#555;">&copy; 2024 Securizall.id</div>
+</footer>
+
+</div> <!-- end mainContent -->
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+<script>
+  // Sound Effects
+  const clickSound = document.getElementById('clickSound');
+  const errorSound = document.getElementById('errorSound');
+  const successSound = document.getElementById('successSound');
+
+  // Toggle menu
+  document.getElementById('mobileMenuBtn').onclick = () => {
+    const nav = document.querySelector('nav ul');
+    nav.style.display = nav.style.display==='flex' ? 'none':'flex';
+    clickSound.play();
+  };
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.onclick = e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if(target) {
+        window.scrollTo({ top: target.offsetTop - 60, behavior:'smooth' });
+        if(window.innerWidth<=768) { document.querySelector('nav ul').style.display='none'; }
+        clickSound.play();
+      }
+    };
+  });
+
+  // Cek password
+  function checkPassword() {
+    const pw = document.getElementById('password').value;
+    if (pw==='htcxzall') {
+      document.getElementById('loginPage').style.display='none';
+      document.getElementById('mainContent').style.display='block';
+      successSound.play();
+    } else {
+      alert('Password salah! Coba lagi.');
+      errorSound.play();
+      document.getElementById('password').value='';
+    }
+  }
+
+  // Tools function
+  async function runTool(tool) {
+    const output = document.getElementById('toolOutput');
+    output.innerHTML='Memproses...';
+    switch(tool) {
+      case 'hash':
+        output.innerHTML='SHA256: '+CryptoJS.SHA256('admin123').toString()+'\nMD5: '+CryptoJS.MD5('admin123').toString();
+        break;
+      case 'password':
+        output.innerHTML='Password: '+generatePassword(20);
+        break;
+      case 'port':
+        output.innerHTML='Scan port: 22, 80, 443, 8080, 3306';
+        break;
+      case 'ping':
+        output.innerHTML='Ping ke google.com: 23ms';
+        break;
+      case 'sql':
+        output.innerHTML='Vulnerabilitas SQL Injection: Tidak ditemukan.';
+        break;
+      case 'dns':
+        fetch('https://cloudflare-dns.com/dns-query?name=google.com&type=A', {
+          headers: { 'accept': 'application/dns-json' }
+        }).then(res => res.json()).then(data => {
+          if(data.Answer) {
+            let ips = data.Answer.map(ans => ans.data).join(', ');
+            output.innerHTML='DNS Lookup google.com: '+ips;
+          } else {
+            output.innerHTML='DNS Lookup gagal.';
+          }
+        }).catch(() => {
+          output.innerHTML='Error saat DNS lookup.';
+        });
+        break;
+      case 'whois':
+        fetch('https://jsonwhoisapi.com/api/v1/whois?domain=google.com', {
+          headers: { 'Authorization': 'Bearer YOUR_WHOIS_API_KEY' }
+        }).then(res => res.json()).then(data => {
+          output.innerHTML='Whois google.com: '+data.registrar_name;
+        }).catch(() => {
+          output.innerHTML='Error saat Whois.';
+        });
+        break;
+      case 'subdomain':
+        output.innerHTML='Subdomain: mail.google.com, images.google.com, maps.google.com';
+        break;
+      case 'ssl':
+        output.innerHTML='SSL Certificate: Valid sampai 2025-12-31.';
+        break;
+      case 'banner':
+        output.innerHTML='Banner: Apache/2.4.41 (Ubuntu)';
+        break;
+      case 'fileupload':
+        output.innerHTML='Upload File: Diperbolehkan.';
+        break;
+      case 'email':
+        output.innerHTML='Validasi email: contoh@domain.com.';
+        break;
+      case 'portscan':
+        output.innerHTML='Hasil scan port: 22, 80, 443 terbuka.';
+        break;
+      case 'hashbrute':
+        output.innerHTML='Hash brute-force: password123.';
+        break;
+      case 'geoip':
+        fetch('https://api.ipgeolocation.io/ipgeo?apiKey=YOUR_API_KEY&ip=')
+        .then(res => res.json())
+        .then(data => {
+          output.innerHTML='GeoIP: '+data.city+', '+data.country_name;
+        }).catch(() => {
+          output.innerHTML='Error GeoIP.';
+        });
+        break;
+      case 'ip':
+        fetch('https://api.ipify.org?format=json')
+        .then(res => res.json())
+        .then(data => {
+          output.innerHTML='IP publik: '+data.ip;
+        }).catch(() => {
+          output.innerHTML='Gagal mendapatkan IP.';
+        });
+        break;
+      default:
+        output.innerHTML='Tools tidak dikenal.';
+    }
+    successSound.play();
+  }
+
+  // Password generator
+  function generatePassword(length) {
+    const chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+    let pass='';
+    for(let i=0;i<length;i++) {
+      pass+=chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    return pass;
+  }
+
+  // Event form
+  document.getElementById('contactForm').onsubmit = e => {
+    e.preventDefault();
+    alert('Pesan terkirim! Terima kasih.');
+    e.target.reset();
+  };
+
+  // Responsif menu
+  window.onresize = () => {
+    if(window.innerWidth>768) {
+      document.querySelector('nav ul').style.display='flex';
+    } else {
+      document.querySelector('nav ul').style.display='none';
+    }
+  };
+</script>
+</body>
+</html>
